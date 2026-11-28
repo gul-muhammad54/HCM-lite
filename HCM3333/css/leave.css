@@ -1,0 +1,68 @@
+/* ============================================================================
+   HCM Lite - Leave Management Styling
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.leave-balance-section {
+  margin-bottom: 24px;
+}
+
+.leave-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.leave-balance-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.leave-balance-card:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  box-shadow: var(--shadow-md);
+}
+
+.leave-balance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #2563eb;
+}
+
+.leave-balance-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 6px 0 2px;
+}
+
+.leave-balance-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.leave-working-days-badge {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.leave-actions-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

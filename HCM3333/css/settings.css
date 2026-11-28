@@ -1,0 +1,19 @@
+/* ============================================================================
+   HCM Lite - Settings & Policies Styling
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.settings-weekend-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.table-action-col {
+  width: 110px;
+  text-align: right;
+}
+
+.settings-action-row {
+  margin-bottom: 20px;
+}

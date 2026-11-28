@@ -1,0 +1,58 @@
+/* ============================================================================
+   HCM Lite - Employee Directory & Management Styling
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.emp-search-input {
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  width: 260px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.emp-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.emp-dept-filter {
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.emp-dept-filter:focus {
+  border-color: var(--primary);
+}
+
+.modal-content-lg {
+  max-width: 660px;
+}
+
+.modal-content-md {
+  max-width: 600px;
+}
+
+.csv-preview-container {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.btn-actions-cell {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

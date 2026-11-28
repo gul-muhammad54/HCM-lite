@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Login - HCM Lite Portal</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a class="brand" href="home.html"><b>H</b>HCM Lite</a>
+      <div class="nav-links"><a href="home.html">Home</a></div>
+    </nav>
+
+    <div class="login-page-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-icon-badge">H</div>
+          <h1>Sign in to HCM Lite</h1>
+          <p>Choose your portal and sign in with your work email</p>
+        </div>
+
+        <div class="role-tabs" id="roleTabs">
+          <button type="button" class="role-tab-btn active" data-portal="employee"><span>Employee</span></button>
+          <button type="button" class="role-tab-btn" data-portal="staff"><span>HR &amp; Admin</span></button>
+        </div>
+
+        <div class="role-info-banner" id="roleInfoBanner">
+          <span class="role-tag" id="roleTag">EMPLOYEE</span>
+          <span id="roleDesc"></span>
+        </div>
+
+        <div id="loginNotice" class="role-info-banner" style="display:none"></div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <label for="email" id="emailLabel">Work email</label>
+            <input type="email" id="email" placeholder="name@company.com" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <div class="password-label-row">
+              <label for="password">Password</label>
+              <a href="forget.html" class="forgot-pass-link">Forgot password?</a>
+            </div>
+            <div class="password-input-wrap">
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="btn-toggle-pass" id="btnTogglePass" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="signup-btn btn-login-submit" id="btnLogin">Sign in</button>
+          <div id="googleBox" style="display:none">
+            <div class="small" style="text-align:center;margin:14px 0;color:var(--muted)">or</div>
+            <button type="button" class="btn-outline" id="btnGoogle" style="width:100%;min-height:44px;font-weight:600">Continue with Google (HR / Admin Gmail)</button>
+          </div>
+        </form>
+
+        <div class="login-footer-links">
+          <span>Accounts are created by your HR or administrator.</span>
+          <a href="home.html">Return to Home</a>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

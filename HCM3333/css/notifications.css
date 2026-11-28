@@ -1,0 +1,186 @@
+/* ============================================================================
+   HCM Lite - System Notifications (bell panel + toasts)
+   Same two-colour theme: Tech Royal Blue (#2563eb) & Midnight Slate (#0f172a)
+   ============================================================================ */
+
+/* Bell inside the top navbar (pages without the dashboard top bar) */
+.notif-bell-nav {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--card, #ffffff);
+  color: var(--text, #0f172a);
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 10px;
+  flex: 0 0 auto;
+}
+.notif-bell-nav:hover { border-color: #2563eb; color: #2563eb; }
+.notif-bell-nav .bell-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.notif-bell-nav .bell-count.is-hidden { display: none !important; }
+
+/* Panel */
+.notif-panel {
+  position: fixed;
+  z-index: 3000;
+  display: none;
+  flex-direction: column;
+  background: var(--card, #ffffff);
+  color: var(--text, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+.notif-panel.open { display: flex; animation: notifIn .18s ease-out; }
+@keyframes notifIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.notif-head h4 { margin: 0; font-size: 16px; font-weight: 800; }
+.notif-sub { font-size: 12px; color: var(--muted, #64748b); }
+.notif-markall {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.notif-markall:hover:not(:disabled) { background: #eff6ff; }
+.notif-markall:disabled { color: var(--muted, #94a3b8); cursor: default; }
+
+.notif-tabs { display: flex; gap: 6px; padding: 0 16px 10px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.notif-tab {
+  border: 1px solid var(--border, #e2e8f0);
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+.notif-tab.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+.notif-list { overflow-y: auto; flex: 1; min-height: 120px; }
+.notif-group {
+  padding: 10px 16px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+.notif-item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border, #eef2f7);
+  transition: background .15s;
+}
+.notif-item:hover, .notif-item:focus-visible { background: var(--card-hover, #f8fafc); outline: none; }
+.notif-item.unread { background: rgba(37, 99, 235, 0.06); }
+.notif-icon {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  background: #eff6ff;
+}
+.notif-icon.t-info, .notif-icon.t-security { background: #f1f5f9; }
+.notif-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.notif-title { font-size: 12px; font-weight: 800; color: #2563eb; display: flex; align-items: center; gap: 6px; }
+.notif-dot { width: 7px; height: 7px; border-radius: 50%; background: #2563eb; display: inline-block; }
+.notif-msg { font-size: 13px; line-height: 1.45; color: var(--text, #0f172a); word-break: break-word; }
+.notif-time { font-size: 11px; color: var(--muted, #64748b); }
+.notif-x {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: var(--muted, #94a3b8);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.notif-item:hover .notif-x, .notif-item:focus-within .notif-x { opacity: 1; }
+.notif-x:hover { background: #e2e8f0; color: #0f172a; }
+@media (hover: none) { .notif-x { opacity: .7; } }
+
+.notif-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 36px 24px; text-align: center; }
+.notif-empty-icon { font-size: 30px; opacity: .6; }
+.notif-empty span { font-size: 12px; color: var(--muted, #64748b); }
+
+.notif-foot:empty { display: none; }
+.notif-foot { padding: 8px 16px; border-top: 1px solid var(--border, #e2e8f0); text-align: center; }
+.notif-desktop { border: none; background: transparent; color: #2563eb; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+/* Toasts (top-right, never hide behind the chat button) */
+.hcm-toast-host {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 4000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.hcm-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--card, #ffffff);
+  color: var(--text, #0f172a);
+  border: 1px solid var(--border, #e2e8f0);
+  border-left: 4px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.3);
+  text-decoration: none;
+  animation: toastIn .25s ease-out;
+}
+.hcm-toast.out { opacity: 0; transform: translateX(16px); transition: all .25s; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.hcm-toast-icon { font-size: 20px; line-height: 1.2; }
+.hcm-toast-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; }
+.hcm-toast-body b { font-size: 12px; color: #2563eb; }
+.hcm-toast-body span { word-break: break-word; }
+.hcm-toast-x { border: none; background: transparent; color: var(--muted, #94a3b8); font-size: 18px; cursor: pointer; line-height: 1; }
+
+@media (max-width: 600px) {
+  .notif-panel { left: 12px !important; right: 12px; width: auto !important; }
+}

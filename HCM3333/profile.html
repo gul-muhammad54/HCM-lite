@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My Profile - HCM Lite</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- Top Role-based Dynamic Navbar -->
+    <nav class="navbar">
+      <a class="brand" href="dashboard.html">
+        <b>H</b>HCM Lite
+      </a>
+      <div class="nav-links" id="navLinks"></div>
+      <div class="nav-right">
+        <div class="user-pill">
+          <div class="profile-circle" id="profileCircle">U</div>
+          <span id="profileName">User</span>
+        </div>
+        <button class="btn-outline" id="btnLogout">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header class="page-head">
+        <h1>Account Profile</h1>
+        <p>Personal details, job placement, contact information, and security preferences</p>
+      </header>
+
+      <main class="container">
+        <div class="profile-layout-grid">
+          <!-- Profile Card -->
+          <div class="box">
+            <h3>👤 Profile Information</h3>
+            <div class="d-flex items-center gap-16 mb-24">
+              <div class="profile-avatar-large" id="cardAvatar">U</div>
+              <div>
+                <h3 id="profileFullName" class="profile-name-header">Full Name</h3>
+                <span class="badge active" id="profileRoleBadge">ROLE</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Registered Email Address</label>
+              <input type="email" id="profileEmail" class="input-readonly" disabled />
+            </div>
+
+            <div class="form-group mt-24">
+              <button class="small-btn blue" type="button" id="btnGoChangePassword">🔒 Change Account Password</button>
+            </div>
+          </div>
+
+          <!-- Employee Job & Contact Details -->
+          <div class="box is-hidden" id="employeeDetailsBox">
+            <h3>📋 Employment & Contact Details</h3>
+            <p class="profile-meta-note">
+              Per company policy, employees may update their phone number, residential address and emergency contact. Official job classifications are maintained by HR.
+            </p>
+
+            <div class="row">
+              <div class="form-group">
+                <label>Employee Code</label>
+                <input type="text" id="profEmpCode" class="input-readonly" disabled />
+              </div>
+              <div class="form-group">
+                <label>Join Date</label>
+                <input type="text" id="profEmpJoinDate" class="input-readonly" disabled />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="form-group">
+                <label>Assigned Department</label>
+                <input type="text" id="profEmpDept" class="input-readonly" disabled />
+              </div>
+              <div class="form-group">
+                <label>Designation Title</label>
+                <input type="text" id="profEmpDes" class="input-readonly" disabled />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="form-group">
+                <label>Employment Type</label>
+                <input type="text" id="profEmpType" class="input-readonly" disabled />
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <input type="text" id="profEmpGender" class="input-readonly" disabled />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="text" id="profEmpDob" class="input-readonly" disabled />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profEmpPhone">Mobile Phone Number (Editable)</label>
+              <input type="tel" id="profEmpPhone" placeholder="+92 300 1234567" />
+            </div>
+
+            <div class="form-group">
+              <label for="profEmpAddress">Residential Address (Editable)</label>
+              <input type="text" id="profEmpAddress" placeholder="Street, City, Postal Code" />
+            </div>
+
+            <div class="row">
+              <div class="form-group">
+                <label for="profEmpEmgName">Emergency Contact Name (Editable)</label>
+                <input type="text" id="profEmpEmgName" placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label for="profEmpEmgPhone">Emergency Contact Phone (Editable)</label>
+                <input type="tel" id="profEmpEmgPhone" placeholder="03XX-XXXXXXX" />
+              </div>
+            </div>
+
+            <button class="add-btn mt-10" type="button" id="btnSaveProfile">💾 Save Contact Details</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ES Module Script -->
+    <script type="module" src="js/profile.js"></script>
+  </body>
+</html>

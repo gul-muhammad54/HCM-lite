@@ -1,0 +1,204 @@
+/* ============================================================================
+   HCM Lite - Payroll & Compensation Design System
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+/* Payroll Controls Header */
+.is-hidden {
+  display: none !important;
+}
+
+.payroll-control-card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.payroll-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.payroll-actions-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.payroll-input-month {
+  max-width: 220px;
+  min-width: 180px;
+}
+
+.payroll-input-days {
+  max-width: 180px;
+  min-width: 140px;
+}
+
+.payroll-run-banner {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Payslips Table styling */
+.payslip-employee-meta {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.payslip-amount-deduct {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.payslip-amount-net {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Salary Slip Voucher Modal Styling */
+.modal-voucher-content {
+  max-width: 700px;
+}
+
+.voucher-card {
+  padding: 28px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.voucher-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.voucher-brand-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.voucher-sub-title {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.voucher-period-wrap {
+  text-align: right;
+}
+
+.voucher-period-month {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.voucher-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.voucher-table {
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.voucher-table th.amount-col,
+.voucher-table td.amount-col {
+  text-align: right;
+}
+
+.voucher-row-gross {
+  background: var(--bg);
+  font-weight: 700;
+}
+
+.voucher-row-net {
+  background: var(--primary-light);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.voucher-sign-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 36px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 16px;
+}
+
+.voucher-actions-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ============================================================================
+   PRINT STYLES FOR PAYSLIP VOUCHER
+   The voucher is cloned into #payslipPrintRoot (a direct child of <body>) by payroll.js,
+   so only that container is shown when printing / saving as PDF.
+   ============================================================================ */
+#payslipPrintRoot {
+  display: none;
+}
+@media print {
+  body.printing-payslip > *:not(#payslipPrintRoot) {
+    display: none !important;
+  }
+  body.printing-payslip {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  body.printing-payslip #payslipPrintRoot {
+    display: block !important;
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    color: #000000;
+  }
+  body.printing-payslip #payslipPrintRoot .voucher-card {
+    border: 1.5px solid #cbd5e1;
+    box-shadow: none;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.printing-payslip #payslipPrintRoot .voucher-row-net,
+  body.printing-payslip #payslipPrintRoot .voucher-row-gross,
+  body.printing-payslip #payslipPrintRoot .voucher-details-grid {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

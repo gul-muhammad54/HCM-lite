@@ -1,0 +1,18 @@
+/* ============================================================================
+   HCM Lite - HR User Logins Styling
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.users-note-text {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.users-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

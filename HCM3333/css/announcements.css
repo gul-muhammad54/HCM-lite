@@ -1,0 +1,90 @@
+/* ============================================================================
+   HCM Lite - Announcements Design System
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.announcements-feed-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.announcement-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.announcement-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.announcement-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  bottom: 0;
+  background: #2563eb;
+}
+
+.announcement-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.announcement-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.announcement-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.ann-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* Official vs Employee post badge + delete button (existing .badge and .small-btn.grey styles are reused) */
+.announcement-card.is-employee::before {
+  background: #94a3b8;
+}
+
+.announcement-card-meta .ann-type-badge {
+  margin-left: auto;
+}
+
+.announcement-card-meta .ann-delete-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* v23: clear difference between Admin / HR / Employee posts + grey delete button */
+.announcement-card.is-official.is-hr::before { background: #d97706; }
+.announcement-card-meta .ann-type-badge.admin { background: #2563eb; color: #fff; border-color: #2563eb; }
+.announcement-card-meta .ann-type-badge.hr { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.announcement-card-meta .ann-type-badge.employee { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.announcement-card-meta .ann-delete-btn { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+.announcement-card-meta .ann-delete-btn:hover { background: #cbd5e1; color: #334155; }

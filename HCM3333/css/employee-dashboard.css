@@ -1,0 +1,237 @@
+/* ============================================================================
+   HCM - Employee Dashboard (new sections, shown only when body.is-employee)
+   Admin / HR dashboards are not affected.
+   ============================================================================ */
+.emp-portal { display: none; }
+.is-employee .emp-portal { display: flex; flex-direction: column; gap: 20px; }
+
+.ep-grid { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.ep-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.ep-card h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ep-card h3 a { font-size: 13px; font-weight: 700; color: var(--blue); }
+.ep-card h3 a:hover { text-decoration: underline; }
+.ep-span-4 { grid-column: span 4; }
+.ep-span-5 { grid-column: span 5; }
+.ep-span-6 { grid-column: span 6; }
+.ep-span-7 { grid-column: span 7; }
+.ep-span-8 { grid-column: span 8; }
+.ep-span-12 { grid-column: span 12; }
+@media (max-width: 1100px) {
+  .ep-span-4, .ep-span-5, .ep-span-6, .ep-span-7, .ep-span-8 { grid-column: span 12; }
+}
+
+.ep-muted { color: var(--soft); font-size: 14px; margin: 0; }
+
+/* ---------- profile card ---------- */
+.ep-profile { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.ep-avatar {
+  flex: 0 0 68px; width: 68px; height: 68px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4b339b);
+}
+.ep-profile b { display: block; font-size: 20px; color: var(--ink); }
+.ep-profile span { font-size: 14px; color: var(--soft); }
+.ep-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ep-fact { background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.ep-fact small { display: block; font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
+.ep-fact b { display: block; margin-top: 3px; font-size: 15px; color: var(--ink); word-break: break-word; }
+
+/* ---------- month attendance ---------- */
+.ep-stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.ep-stat { border-radius: 14px; padding: 14px 12px; text-align: center; background: var(--page); border: 1px solid var(--line); }
+.ep-stat b { display: block; font-size: 26px; line-height: 1.1; color: var(--ink); }
+.ep-stat small { font-size: 12px; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
+.ep-stat.green b { color: #16a34a; }
+.ep-stat.amber b { color: #d97706; }
+.ep-stat.red b { color: #dc2626; }
+.ep-stat.purple b { color: #7c3aed; }
+@media (max-width: 560px) { .ep-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ep-progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--soft); margin-bottom: 6px; }
+.ep-progress { height: 10px; border-radius: 999px; background: #e6ecf8; overflow: hidden; }
+.ep-progress > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #60a5fa); width: 0; transition: width .6s ease; }
+.ep-progress.green > i { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.ep-progress.purple > i { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+/* ---------- leave balances ---------- */
+.ep-leave-item + .ep-leave-item { margin-top: 16px; }
+.ep-leave-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 14px; }
+.ep-leave-top b { color: var(--ink); }
+.ep-leave-top span { color: var(--soft); font-weight: 600; }
+
+/* ---------- lists ---------- */
+.ep-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ep-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink);
+}
+.ep-list li:last-child { border-bottom: 0; }
+.ep-list small { display: block; color: var(--soft); font-size: 12px; margin-top: 2px; }
+.ep-pill {
+  flex: 0 0 auto; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  text-transform: capitalize; background: #e8efff; color: #1d4ed8;
+}
+.ep-pill.green { background: #dcfce7; color: #15803d; }
+.ep-pill.amber { background: #fef3c7; color: #b45309; }
+.ep-pill.red { background: #fee2e2; color: #b91c1c; }
+.ep-pill.purple { background: #ede9fe; color: #6d28d9; }
+.ep-pill.grey { background: #e2e8f0; color: #475569; }
+
+/* ---------- payslip ---------- */
+.ep-pay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.ep-pay-net { font-size: 34px; font-weight: 800; color: var(--blue); line-height: 1.1; }
+.ep-pay-rows > div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; color: var(--ink); }
+.ep-pay-rows > div:last-child { border-bottom: 0; }
+.ep-pay-rows .minus { color: #dc2626; font-weight: 700; }
+
+/* ---------- announcements ---------- */
+.ep-ann + .ep-ann { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ep-ann b { display: block; color: var(--ink); font-size: 15px; }
+.ep-ann p { margin: 4px 0 0; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.ep-ann small { color: var(--soft); font-size: 12px; }
+.ep-empty { text-align: center; padding: 18px 0; color: var(--soft); font-size: 14px; }
+
+@media (prefers-color-scheme: dark) {
+  .ep-progress { background: #1e2a45; }
+  .ep-pill { background: #1e2a45; color: #93c5fd; }
+  .ep-pill.green { background: #052e1a; color: #4ade80; }
+  .ep-pill.amber { background: #3a2a05; color: #fbbf24; }
+  .ep-pill.red { background: #3b0d0d; color: #f87171; }
+  .ep-pill.purple { background: #2a1b52; color: #c4b5fd; }
+  .ep-pill.grey { background: #1e2a45; color: #cbd5e1; }
+}
+
+
+/* ============================================================================
+   EMPLOYEE DASHBOARD - UNIFIED DESIGN & LAYOUT  (design only, employees only)
+   One card style everywhere: same background, border, radius, padding and the
+   same blue accent line on top. Admin / HR dashboards are not touched.
+   ============================================================================ */
+
+/* profile card is not shown to employees any more (the markup stays, it is only hidden) */
+body.is-employee .ep-hidden-profile { display: none !important; }
+
+/* ---- one card style ---- */
+body.is-employee .emp-dash-card,
+body.is-employee .ep-card,
+body.is-employee .card-quick,
+body.is-employee .card-events {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: inset 0 4px 0 #2563eb;
+  padding: 26px 24px 22px;
+}
+body.is-employee .emp-dash-card::before,
+body.is-employee .emp-dash-card.navy::before { display: none; }          /* old dark / blue top bars */
+body.is-employee .emp-dash-card:hover { box-shadow: inset 0 4px 0 #2563eb; }
+
+/* ---- page rhythm: same gap between every block ---- */
+body.is-employee .dash-wrap { display: flex; flex-direction: column; gap: 20px; }
+body.is-employee .emp-dash-summary-grid,
+body.is-employee .emp-portal,
+body.is-employee .main-split { margin: 0; }
+
+/* ---- row 1: four summary cards in one line ---- */
+body.is-employee .emp-dash-summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+body.is-employee .emp-dash-card { min-height: 0; justify-content: flex-start; }
+body.is-employee .emp-dash-card .kpi-top-row { margin-bottom: 14px; }
+body.is-employee .emp-dash-card .kpi-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+body.is-employee .emp-dash-card .kpi-icon-wrap { font-size: 22px; }
+body.is-employee .emp-dash-card .kpi-main-val { font-size: 28px; line-height: 1.15; }
+body.is-employee .emp-dash-card .kpi-sub-badge { font-size: 12px; padding: 5px 12px; }
+body.is-employee .emp-dash-card .kpi-footer-note { font-size: 13px; }
+body.is-employee .emp-dash-card .emp-quota-row { font-size: 14px; padding: 10px 14px; background: var(--page); }
+/* same badge colour on every summary card (the punch badge keeps its live status colour) */
+body.is-employee #empPresentDaysBadge,
+body.is-employee #empLatestPayMonth { background: #e8efff; color: #1d4ed8; }
+@media (max-width: 1280px) { body.is-employee .emp-dash-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { body.is-employee .emp-dash-summary-grid { grid-template-columns: 1fr; } }
+
+/* ---- rows 2-4: tidy 12 column grid, cards in a row have equal height ---- */
+body.is-employee .ep-grid { gap: 20px; align-items: stretch; }
+body.is-employee #epAttendanceCard { grid-column: span 7; }
+body.is-employee #epPayslipCard    { grid-column: span 5; }
+body.is-employee #epRecentAtt      { grid-column: span 7; }
+body.is-employee #epLeaveCard      { grid-column: span 5; }
+body.is-employee .ep-grid > .ep-card:nth-of-type(n+6) { grid-column: span 4; }   /* leave requests / posts / notifications */
+@media (max-width: 1100px) {
+  body.is-employee #epAttendanceCard, body.is-employee #epPayslipCard,
+  body.is-employee #epRecentAtt, body.is-employee #epLeaveCard,
+  body.is-employee .ep-grid > .ep-card:nth-of-type(n+6) { grid-column: span 12; }
+}
+
+/* ---- card headings identical everywhere ---- */
+body.is-employee .ep-card h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); margin-bottom: 18px; }
+body.is-employee .ep-card h3 a { text-transform: none; letter-spacing: 0; }
+
+/* ---- one colour family inside the cards ---- */
+body.is-employee .ep-stat b,
+body.is-employee .ep-stat.green b, body.is-employee .ep-stat.amber b,
+body.is-employee .ep-stat.red b,   body.is-employee .ep-stat.purple b { color: var(--ink); }
+body.is-employee .ep-stat { background: var(--page); }
+body.is-employee .ep-progress.green > i,
+body.is-employee .ep-progress.purple > i { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+body.is-employee .ep-pay-net { color: #2563eb; }
+
+/* ---- Quick actions + Upcoming events: same look & equal height ---- */
+body.is-employee .col-left { gap: 20px; align-items: stretch; }
+body.is-employee .card-quick,
+body.is-employee .card-events { flex: 1 1 420px; }
+
+
+/* ============================================================================
+   EMPLOYEE DASHBOARD - card positions + highlighted "Attendance This Month"
+   ============================================================================ */
+/* row 2: Quick Actions (wide) + Recent Attendance */
+body.is-employee .ep-grid > .card-quick { grid-column: span 7; flex: none; }
+body.is-employee #epRecentAtt { grid-column: span 5; }
+body.is-employee .ep-grid > .card-quick .panel-head { margin-bottom: 18px; }
+body.is-employee .ep-grid > .card-quick .panel-head h3 {
+  font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft);
+}
+/* Leave Balance now sits where Quick Actions used to be (next to Upcoming Events) */
+body.is-employee .col-left > #epLeaveCard { flex: 1 1 420px; }
+body.is-employee .col-left > #epLeaveCard h3 { margin-bottom: 18px; }
+
+/* Attendance This Month: four numbers in a 2 x 2 block, a little stronger */
+body.is-employee .ep-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+body.is-employee .ep-stat {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: 18px 22px; border-radius: 14px; border-left: 5px solid #cbd5e1;
+}
+body.is-employee .ep-stat b { font-size: 38px; line-height: 1.1; }
+body.is-employee .ep-stat small { margin-top: 4px; font-size: 13px; }
+body.is-employee .ep-stat.green  { border-left-color: #056cb6; }
+body.is-employee .ep-stat.amber  { border-left-color: #056cb6; }
+body.is-employee .ep-stat.red    { border-left-color: #056cb6; }
+body.is-employee .ep-stat.purple { border-left-color: #056cb6; }
+
+@media (max-width: 1100px) {
+  body.is-employee .ep-grid > .card-quick,
+  body.is-employee #epRecentAtt { grid-column: span 12; }
+}
+
+/* Upcoming Events heading matches the other employee cards */
+body.is-employee .card-events .panel-head h3 {
+  font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft);
+}

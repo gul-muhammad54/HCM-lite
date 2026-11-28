@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Attendance & Operations Hub - HCM Lite</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/attendance.css" />
+      <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script src="js/theme.js"></script>
+  </head>
+
+  <body>
+    <!-- Top Role-based Dynamic Navbar -->
+    <nav class="navbar">
+      <a class="brand" href="dashboard.html">
+        <b>H</b>HCM Lite
+      </a>
+      <div class="nav-links" id="navLinks"></div>
+      <div class="nav-right">
+        <div class="user-pill">
+          <div class="profile-circle" id="profileCircle">U</div>
+          <span id="profileName">User</span>
+        </div>
+        <button class="btn-outline" id="btnLogout">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <header class="page-head">
+        <div class="att-page-header">
+          <div>
+            <h1>Workforce Attendance Management</h1>
+            <p id="attSubtitle">Real-time presence tracking, 1-click absent/present marking, digital punch clock & correction reviews</p>
+          </div>
+          <div id="quickManualBtnWrap" class="is-hidden">
+            <button class="add-btn" type="button" id="btnOpenManualModal">
+              + Record / Edit Attendance
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Live Attendance KPI Stats Cards -->
+        <div class="attendance-kpi-grid is-hidden" id="attKpiGrid">
+          <div class="att-kpi-card kpi-total">
+            <div class="att-kpi-icon">👥</div>
+            <div class="att-kpi-data">
+              <span class="att-kpi-value" id="kpiTotalStaff">0</span>
+              <span class="att-kpi-label">Total Staff</span>
+            </div>
+          </div>
+          <div class="att-kpi-card kpi-present">
+            <div class="att-kpi-icon"></div>
+            <div class="att-kpi-data">
+              <span class="att-kpi-value" id="kpiPresentCount">0</span>
+              <span class="att-kpi-label">Present</span>
+            </div>
+          </div>
+          <div class="att-kpi-card kpi-absent">
+            <div class="att-kpi-icon"></div>
+            <div class="att-kpi-data">
+              <span class="att-kpi-value" id="kpiAbsentCount">0</span>
+              <span class="att-kpi-label">Absent</span>
+            </div>
+          </div>
+          <div class="att-kpi-card kpi-late">
+            <div class="att-kpi-icon"></div>
+            <div class="att-kpi-data">
+              <span class="att-kpi-value" id="kpiLateCount">0</span>
+              <span class="att-kpi-label">Late Arrivals</span>
+            </div>
+          </div>
+          <div class="att-kpi-card kpi-leave">
+            <div class="att-kpi-icon"></div>
+            <div class="att-kpi-data">
+              <span class="att-kpi-value" id="kpiLeaveCount">0</span>
+              <span class="att-kpi-label">On Leave</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employee Self-Service Punch Card -->
+        <div class="punch-clock-card is-hidden" id="employeePunchBox">
+          <div class="clock-display-wrap">
+            <div class="clock-time">
+              <span class="clock-pulse-dot"></span>
+              <span id="liveDigitalClock">--:--:--</span>
+            </div>
+            <div class="clock-date" id="liveClockDate">Loading date...</div>
+            <div id="punchStatusText" class="punch-status-line"></div>
+          </div>
+
+          <div class="punch-action-group">
+            <button class="btn-clock-in" type="button" id="btnCheckIn">
+              🕒 Clock In (Punch)
+            </button>
+            <button class="btn-clock-out" type="button" id="btnCheckOut">
+              ⏲ Clock Out (Leave)
+            </button>
+            <button class="small-btn grey btn-punch-correction" type="button" id="btnOpenCorrectionModal">
+              📝 Request Correction
+            </button>
+            <button class="small-btn grey btn-punch-correction is-hidden" type="button" id="btnMyFullHistory">
+              📅 My Full History
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin / HR Attendance Board Controls -->
+        <div class="attendance-controls-box is-hidden" id="adminBoardFilters">
+          <div class="att-controls-row">
+            <!-- Date Navigation -->
+            <div class="date-nav-group">
+              <button type="button" class="btn-date-nav" id="btnPrevDay">◀ Prev Day</button>
+              <input type="date" id="boardDate" class="att-date-input" />
+              <button type="button" class="btn-date-nav" id="btnToday">Today</button>
+              <button type="button" class="btn-date-nav" id="btnNextDay">Next Day ▶</button>
+            </div>
+
+            <!-- Department Filter -->
+            <div class="att-dept-group">
+              <label for="boardDept" class="att-dept-label">Department:</label>
+              <select id="boardDept" class="att-dept-select">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status Filters -->
+          <div class="status-filters">
+            <button type="button" class="filter-pill active" data-filter="all">All Staff (<span id="countAll">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="present"> Present (<span id="countPresent">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="absent"> Absent (<span id="countAbsent">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="late"> Late (<span id="countLate">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="half_day"> Half-Day (<span id="countHalfDay">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="on_leave"> On Leave (<span id="countLeave">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Bulk Attendance Quick Actions for HR / Admin -->
+        <div class="bulk-actions-row is-hidden" id="bulkActionsRow">
+          <span class="att-bulk-label">⚡ Quick Attendance Actions:</span>
+          <button type="button" class="btn-bulk-present" id="btnMarkAllPresent">
+             Mark All Unmarked as Present
+          </button>
+          <button type="button" class="btn-bulk-absent" id="btnMarkAllAbsent">
+             Mark All Unmarked as Absent
+          </button>
+          <small class="att-bulk-note">Applies to selected date without overwriting existing punches</small>
+        </div>
+
+        <!-- Attendance Records Table -->
+        <div class="box">
+          <div class="att-table-head-row">
+            <h3 id="tableTitle" class="m-0">Attendance Records</h3>
+            <span id="boardDateBadge" class="badge active text-xs">Today</span>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead id="attendanceHead">
+                <tr>
+                  <th>Date</th>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Status</th>
+                  <th class="att-actions-col">Quick Actions</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTable">
+                <!-- Rendered dynamically by attendance.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pending Corrections Box (HR & Admin Only) -->
+        <div class="box att-correction-box is-hidden" id="pendingCorrectionsBox">
+          <div class="att-correction-head">
+            <h3 class="m-0">⏭ Pending Attendance Corrections</h3>
+            <span class="badge pending" id="pendingCorrectionsCount">0 Pending</span>
+          </div>
+          <p class="att-correction-desc">
+            Review and resolve missed punch requests submitted by employees.
+          </p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Target Date</th>
+                  <th>Reason Given</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="correctionsTable">
+                <!-- Rendered dynamically by attendance.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- My Correction Requests (Employee only: status of own requests) -->
+        <div class="box att-correction-box is-hidden" id="myCorrectionsBox">
+          <div class="att-correction-head">
+            <h3 class="m-0">📝 My Correction Requests</h3>
+            <span class="badge pending" id="myCorrectionsCount">0 Pending</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Date</th>
+                  <th>Reason Given</th>
+                  <th>Status</th>
+                  <th>Reviewed On</th>
+                </tr>
+              </thead>
+              <tbody id="myCorrectionsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal 0: Full attendance history of one person (all months) -->
+    <div class="modal" id="historyModal">
+      <div class="modal-content att-history-modal">
+        <div class="modal-header">
+          <h2 id="historyModalTitle">Attendance History</h2>
+          <button type="button" class="close" id="btnCloseHistoryModal">&times;</button>
+        </div>
+        <div id="historyBody" class="att-history-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal 1: Request Correction Modal (Employee) -->
+    <div class="modal" id="correctionModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Request Attendance Correction</h2>
+          <button type="button" class="close" id="btnCloseCorrectionModal">&times;</button>
+        </div>
+        <form id="correctionForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="correctionDate">Date of Missed / Incorrect Attendance *</label>
+            <input type="date" id="correctionDate" required />
+          </div>
+          <div class="form-group">
+            <label for="correctionReason">Detailed Reason *</label>
+            <textarea id="correctionReason" rows="3" placeholder="e.g. Device failure / Outdoor client assignment / Forgot punch out"></textarea>
+          </div>
+          <div class="modal-btn-row">
+            <button type="button" class="small-btn grey" id="btnCancelCorrection">Cancel</button>
+            <button type="button" class="add-btn" id="btnSubmitCorrection">Submit Correction Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Record / Edit Attendance Modal (Admin / HR) -->
+    <div class="modal" id="manualAttendanceModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="manualModalTitle">Record / Adjust Attendance</h2>
+          <button type="button" class="close" id="btnCloseManualModal">&times;</button>
+        </div>
+        <form id="manualAttendanceForm" onsubmit="return false;">
+          <input type="hidden" id="manualRecordId" />
+          
+          <div class="form-group">
+            <label for="manualEmployee">Select Employee *</label>
+            <select id="manualEmployee" required>
+              <option value="">-- Choose Employee --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="manualDate">Target Date *</label>
+            <input type="date" id="manualDate" required />
+          </div>
+
+          <div class="modal-grid-2col">
+            <div class="form-group">
+              <label for="manualCheckIn">Check-In Time</label>
+              <input type="time" id="manualCheckIn" value="09:00" />
+            </div>
+            <div class="form-group">
+              <label for="manualCheckOut">Check-Out Time</label>
+              <input type="time" id="manualCheckOut" value="17:00" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="manualStatus">Attendance Status *</label>
+            <select id="manualStatus">
+              <option value="present">🟢 Present</option>
+              <option value="late">🟡 Late Arrival</option>
+              <option value="half_day">🟠 Half Day</option>
+              <option value="absent">🔴 Absent</option>
+              <option value="on_leave">🏖️ On Leave</option>
+            </select>
+          </div>
+
+          <div class="modal-btn-row">
+            <button type="button" class="small-btn grey" id="btnCancelManual">Cancel</button>
+            <button type="button" class="add-btn" id="btnSaveManual">Save Attendance Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ES Module Script -->
+    <script type="module" src="js/attendance.js"></script>
+  </body>
+</html>

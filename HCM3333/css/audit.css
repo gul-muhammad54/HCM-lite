@@ -1,0 +1,30 @@
+/* ============================================================================
+   HCM Lite - System Security Audit Log Styling
+   Strict Two-Color Theme: Tech Royal Blue & Midnight Slate
+   ============================================================================ */
+
+.audit-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.audit-time-col {
+  width: 180px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.audit-payload-box {
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: monospace;
+  font-size: 11px;
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

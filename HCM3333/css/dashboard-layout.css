@@ -1,0 +1,171 @@
+/* ============================================================================
+   ADMIN / HR DASHBOARD - analytics cards, balanced columns, HR Desk chat
+   Layout & design only. Employee dashboard has its own file (employee-dashboard.css).
+   ============================================================================ */
+
+/* ---------- 1. the four analytics cards: 2 x 2, equal size, bigger charts ---------- */
+.hcm-modern #dashChartsSection.dash-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.hcm-modern #dashChartsSection .dash-chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 22px 20px;
+  border-radius: 18px;
+}
+.hcm-modern #dashChartsSection .chart-card-header {
+  order: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hcm-modern #dashChartsSection .chart-card-header h3 { font-size: 17px; }
+
+/* picture strip: same height, centred, never stretched (image or svg) */
+.hcm-modern #dashChartsSection .dash-chart-card > img,
+.hcm-modern #dashChartsSection .dash-chart-card > svg {
+  order: 1;
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 150px !important;
+  margin: 0 0 14px !important;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3f7ff, #e8f0ff);
+  object-fit: contain;
+  box-sizing: border-box;
+}
+.hcm-modern #dashChartsSection .chart-card-header > svg { height: 24px !important; width: 24px !important; padding: 0; background: none; margin: 0 !important; }
+
+/* chart / list area: takes all the remaining height, so every card ends at the same line */
+.hcm-modern #dashChartsSection .dash-chart-canvas-wrap {
+  order: 2;
+  flex: 1 1 auto;
+  height: 210px;
+  min-height: 190px;
+  max-height: none;
+}
+.hcm-modern #dashChartsSection .dash-chart-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.hcm-modern #dashChartsSection .late-leaderboard-list {
+  order: 2;
+  flex: 1 1 auto;
+  min-height: 190px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hcm-modern #dashChartsSection .late-leaderboard-list .table-empty-row {
+  margin: auto;
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--soft);
+}
+.hcm-modern #dashChartsSection .late-rank-item {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+@media (max-width: 1100px) {
+  .hcm-modern #dashChartsSection.dash-charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .hcm-modern #dashChartsSection .dash-chart-card > img,
+  .hcm-modern #dashChartsSection .dash-chart-card > svg { height: 120px !important; }
+  .hcm-modern #dashChartsSection .dash-chart-canvas-wrap { height: 200px; min-height: 180px; }
+}
+
+/* ---------- 2. main block: left cards and right column end on the same line ---------- */
+.hcm-modern .main-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 20px;
+  align-items: stretch;
+}
+.hcm-modern .main-split .col-left { align-content: stretch; }
+.hcm-modern .main-split .col-left > .panel { align-self: stretch; }
+.hcm-modern .main-split .col-right {
+  height: 0;              /* the right column never makes the row taller than the left cards ... */
+  min-height: 100%;       /* ... it simply fills the row; the activity list scrolls inside */
+  min-width: 0;
+}
+.hcm-modern .main-split .card-activity { flex: 1 1 0; min-height: 0; max-height: none; overflow: hidden; }
+.hcm-modern .main-split .card-activity .activity-list { overflow-y: auto; min-height: 0; }
+.hcm-modern .main-split .col-right .promo-card { flex: 0 0 auto; margin-top: 0; }
+@media (max-width: 1100px) {
+  .hcm-modern .main-split { grid-template-columns: 1fr; }
+  .hcm-modern .main-split .col-right { height: auto; min-height: 0; }
+  .hcm-modern .main-split .card-activity { flex: 0 0 auto; max-height: 460px; }
+}
+
+/* empty cards get a short message instead of staying blank */
+.hcm-modern .events-list:empty::before { content: "📅  No upcoming events right now."; display: block; padding: 28px 8px; text-align: center; color: var(--soft); }
+.hcm-modern .activity-list:empty::before { content: "🕒  No recent activity yet."; display: block; padding: 28px 8px; text-align: center; color: var(--soft); }
+.hcm-modern .live-table-wrap #todayAttendanceSnapshot:empty::after { content: ""; }
+.hcm-modern .strip-card { align-content: flex-start; }
+
+/* ---------- 3. Enterprise Communication & AI HR Desk (same feel as the home page assistant) ---------- */
+.hcm-modern .dash-chat-section { display: flex; flex-direction: column; margin: 0; }
+.hcm-modern .dash-chat-head h3 { display: flex; align-items: center; gap: 8px; }
+.hcm-modern .dash-chat-head h3::after {
+  content: "● Online";
+  font-size: 12px; font-weight: 700; color: #bbf7d0;
+  background: rgba(34, 197, 94, .22); border: 1px solid rgba(134, 239, 172, .45);
+  padding: 2px 10px; border-radius: 999px;
+}
+.hcm-modern .dash-chat-body { height: 340px; max-height: 60vh; }
+.hcm-modern .dash-chat-tab-btn:hover:not(.active) { background: rgba(255, 255, 255, .28); }
+.dash-chat-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px 24px; border-top: 1px solid var(--border); background: var(--card);
+}
+.dash-chat-chips[hidden] { display: none; }
+.dash-chat-chip {
+  border: 1px solid var(--border); background: var(--primary-light); color: var(--primary);
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: background .15s, transform .15s;
+}
+.dash-chat-chip:hover { background: #dbe7ff; transform: translateY(-1px); }
+.dash-chat-typing { align-self: flex-start; font-size: 13px; color: var(--muted); padding: 8px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+.dash-chat-typing i { display: inline-block; width: 6px; height: 6px; margin-left: 3px; border-radius: 50%; background: var(--primary); animation: dashTyping 1s infinite ease-in-out; }
+.dash-chat-typing i:nth-child(3) { animation-delay: .15s; }
+.dash-chat-typing i:nth-child(4) { animation-delay: .3s; }
+@keyframes dashTyping { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (max-width: 640px) {
+  .dash-chat-head { padding: 16px; }
+  .dash-chat-tabs { width: 100%; }
+  .dash-chat-tab-btn { flex: 1 1 0; }
+  .dash-chat-chips { padding: 10px 16px; }
+  .hcm-modern .dash-chat-body { height: 300px; padding: 14px 16px; }
+}
+
+/* card header: icon + title on the left, button on the right (the Leave card has its icon outside the title) */
+.hcm-modern #dashChartsSection .chart-card-header { justify-content: flex-start; align-items: center; }
+.hcm-modern #dashChartsSection .chart-card-header > :last-child { margin-left: auto; }
+
+/* ---------- phones / small tablets: compact KPI cards (they were 180px high each) ---------- */
+@media (max-width: 760px) {
+  .hcm-modern .kpi-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hcm-modern .kpi-card { height: auto; min-height: 0; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+  .hcm-modern .kpi-ico { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px; }
+  .hcm-modern .kpi-ico svg { width: 22px; height: 22px; }
+  .hcm-modern .kpi-label { font-size: 14px; }
+  .hcm-modern .kpi-numline b { font-size: 28px; }
+  .hcm-modern .kpi-arrow { position: absolute; top: 14px; right: 14px; }
+  .hcm-modern .today-strip { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .hcm-modern .main-split .col-left > .panel { flex: 1 1 100%; }
+  .hcm-modern .chart-box { min-height: 240px; }
+}
+@media (max-width: 380px) {
+  .hcm-modern .kpi-row { grid-template-columns: 1fr; }
+}
+
+/* employees do not have the right column, so their bottom row uses the full width (not the 2-column admin grid) */
+.hcm-modern.is-employee .main-split { display: block; }

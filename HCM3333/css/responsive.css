@@ -1,0 +1,237 @@
+/* ============================================================================
+   HCM Lite - GLOBAL RESPONSIVE LAYER (loaded last on every page)
+   Only adds rules for tablets / phones. Desktop layout above 1100px is not changed.
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
+input, select, textarea, button { max-width: 100%; font-size: 16px; }   /* 16px stops iPhone zoom-in on focus */
+.table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+pre, code { white-space: pre-wrap; word-break: break-word; }
+
+/* ---------------- laptops / small desktops ---------------- */
+@media (max-width: 1100px) {
+  .container, .main-content { max-width: 100%; }
+}
+
+/* ---------------- tablets ---------------- */
+@media (max-width: 900px) {
+  .main-content { padding-left: 18px; padding-right: 18px; }
+  .page-head { flex-wrap: wrap; gap: 12px; }
+  .page-head h1 { font-size: clamp(22px, 5vw, 28px); }
+  .navbar { padding-left: 14px; padding-right: 14px; }
+
+  /* every kind of page header / toolbar / filter row may wrap */
+  [class*="page-header"], [class*="toolbar"], [class*="filter"], [class*="actions"], [class*="-head"], [class*="header-row"] {
+    flex-wrap: wrap;
+  }
+  [class*="kpi-grid"], [class*="stats-grid"], [class*="summary-grid"], [class*="-cards"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)) !important;
+  }
+  .form-grid, .form-row, .grid-2, .grid-3, .two-col, .three-col {
+    grid-template-columns: 1fr !important;
+  }
+  .modal-content { width: min(96vw, 640px); max-width: 96vw; max-height: 92vh; overflow-y: auto; }
+}
+
+/* ---------------- phones ---------------- */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .main-content { padding-left: 12px; padding-right: 12px; }
+  .navbar { gap: 8px; }
+  .brand { font-size: 17px; }
+  .nav-right { gap: 8px; margin-left: auto; }
+  .btn-outline, .btn-fill, .add-btn, .small-btn { padding-left: 12px; padding-right: 12px; }
+  .page-head p { font-size: 14px; }
+
+  /* buttons next to each other become full width rows when they do not fit */
+  .att-page-header > *, [class*="page-header"] > * { flex: 1 1 100%; min-width: 0; }
+  .add-btn { width: 100%; }
+
+  /* tables: compact text, scroll inside their box */
+  table { font-size: 13px; }
+  th, td { padding-left: 10px !important; padding-right: 10px !important; }
+
+  /* forms */
+  .modal-content { width: 100vw; max-width: 100vw; min-height: 0; border-radius: 16px 16px 0 0; margin: 0; }
+  .modal { align-items: flex-end; }
+  label, .form-group { width: 100%; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { width: 100%; }
+
+  /* long words / emails never push the page sideways */
+  h1, h2, h3, h4, p, li, small { overflow-wrap: anywhere; }
+  th { white-space: nowrap; }   /* table headings keep whole words; the table scrolls sideways instead */
+}
+
+@media (max-width: 400px) {
+  .nav-links a { padding-left: 10px; padding-right: 10px; font-size: 13px; }
+  .user-pill { padding: 4px; }
+}
+
+/* touch devices: comfortable tap targets */
+@media (pointer: coarse) {
+  button, .btn-outline, .btn-fill, .add-btn, .small-btn, .nav-links a, select { min-height: 42px; }
+}
+
+/* ============================================================================
+   MOBILE / TABLET HARDENING  (Android, iPhone, iPad)  -- ADDED, nothing above changed
+   Every rule is inside a phone/tablet media query or a touch-only query, so the
+   desktop layout (wider than 1100px, mouse) stays exactly as it was.
+   ============================================================================ */
+
+/* Phones / tablets / touch screens only: stop iOS/Android text auto-zoom, double-tap zoom delay and the grey tap flash */
+@media (max-width: 1100px), (pointer: coarse) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { overflow-x: hidden; max-width: 100%; }
+  a, button, [role="button"], label, select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+/* iPhone Safari: 100vh is taller than the visible screen (address bar). dvh fixes it. */
+@supports (height: 100dvh) {
+  @media (max-width: 1100px) {
+    body { min-height: 100dvh; }
+    .app-shell, .app-main, .hcm-sidebar { height: 100dvh; }
+    .login-page, .auth-page, .auth-wrap { min-height: calc(100dvh - 72px); }
+  }
+}
+
+/* ---------- tablets & phones (<= 1100px) ---------- */
+@media (max-width: 1100px) {
+  /* notch / rounded corners / home bar (needs viewport-fit=cover, added in each HTML head) */
+  .navbar { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .main-content, .dash-wrap { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .app-main { padding-bottom: env(safe-area-inset-bottom); overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+  .hcm-sidebar { padding-bottom: calc(16px + env(safe-area-inset-bottom)); padding-top: max(22px, env(safe-area-inset-top)); overscroll-behavior: contain; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* floating widgets stay clear of the home bar and the screen edges */
+  .chat-floating-trigger { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+  .theme-toggle-float { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .hcm-toast-host { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: min(360px, calc(100vw - 24px)); }
+
+  /* wide tables scroll inside their own box instead of widening the page */
+  .table-wrap, .table-container, .tbl-wrap, [class*="table-scroll"] { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* ---------- phones (<= 640px) ---------- */
+@media (max-width: 640px) {
+  /* chat window: use the screen properly instead of a fixed 390px box */
+  .chat-drawer {
+    right: max(8px, env(safe-area-inset-right));
+    left: max(8px, env(safe-area-inset-left));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    height: min(580px, calc(100vh - 100px));
+    max-height: calc(100vh - 100px);
+  }
+  @supports (height: 100dvh) {
+    .chat-drawer { height: min(580px, calc(100dvh - 100px)); max-height: calc(100dvh - 100px); }
+  }
+
+  /* pop-ups / bottom-sheet modals: respect keyboard-less visible height + home bar */
+  .modal { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+  .modal-content { padding-bottom: calc(20px + env(safe-area-inset-bottom)); max-height: 92vh; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  @supports (height: 100dvh) { .modal-content { max-height: 92dvh; } }
+
+  /* notification panel never wider than the phone */
+  .notif-panel { max-width: calc(100vw - 16px); max-height: calc(100vh - 90px); }
+
+  /* hero artwork on the dashboard must not force width */
+  .hero-art { flex-basis: auto; width: 100%; max-width: 100%; }
+
+  /* long emails / names inside cards and table cells wrap instead of overflowing */
+  td, th, .card, .job-card { overflow-wrap: anywhere; }
+  th { overflow-wrap: normal; }
+}
+
+/* ---------- small phones (<= 380px: iPhone SE / mini, small Androids) ---------- */
+@media (max-width: 380px) {
+  .navbar { gap: 6px; }
+  .brand { font-size: 15px; gap: 8px; }
+  .brand b { width: 32px; height: 32px; font-size: 16px; }
+  .main-content, .dash-wrap { padding-left: 10px; padding-right: 10px; }
+  .btn-outline, .btn-fill, .add-btn, .small-btn { font-size: 13px; }
+}
+
+/* ---------- landscape phones: short screens ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .modal-content { max-height: 96vh; }
+  .chat-drawer { height: calc(100vh - 24px); max-height: calc(100vh - 24px); bottom: 12px; }
+}
+
+/* ---------- touch screens (no mouse): hover menus open on tap, bigger targets ---------- */
+@media (hover: none) and (pointer: coarse) {
+  .dropdown:focus-within .dropdown-menu { display: block; }
+  input[type="checkbox"], input[type="radio"] { min-width: 20px; min-height: 20px; }
+  input[type="date"], input[type="time"], input[type="month"], input[type="datetime-local"] { min-height: 42px; -webkit-appearance: none; appearance: none; }
+}
+
+/* respect users who turn animations off (iOS "Reduce Motion", Android "Remove animations") */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* ============================================================================
+   TOP MENU ON PHONES / TABLETS  (home, login, leave, payroll, attendance ... every page with .navbar)
+   Problem before: the menu wrapped to a 2nd line but the bar stayed 72px tall, so it hung out of the bar
+   and Attendance / Leave / Payroll were cut off. Now: row 1 = logo + buttons, row 2 = full-width menu you can swipe.
+   Desktop (wider than 900px) is untouched.
+   ============================================================================ */
+@media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 0;
+  }
+  .navbar .brand { order: 1; }
+  .navbar .nav-right { order: 2; margin-left: auto; }
+  .navbar .nav-links {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 6px -2px 0;
+    padding: 0 2px 8px;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    /* soft fade on the right edge = hint that the menu can be swiped */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .navbar .nav-links::-webkit-scrollbar { display: none; }
+  .navbar .nav-links > a { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+  .navbar .nav-links > a.active { scroll-margin-left: 12px; }
+}
+@media (max-width: 900px) and (min-width: 480px) {
+  /* tablets have room: no need to hide anything behind a swipe */
+  .navbar .nav-links { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ---------- Home page polish (phones / tablets only) ---------- */
+@media (min-width: 641px) and (max-width: 900px) {
+  .portal-action-btn { font-size: 13px; padding: 10px 8px; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 44px; padding-bottom: 36px; }
+  .hero h1 { font-size: clamp(30px, 9vw, 40px); }
+  .hero p.lead { font-size: 16px; }
+  .hero-btn { width: 100%; max-width: 360px; text-align: center; }
+  .section { padding-top: 36px; padding-bottom: 36px; }
+  .section h2 { font-size: clamp(22px, 6.4vw, 28px); }
+  .ai-body { max-height: 260px; }
+  .ai-input { padding-left: 12px; padding-right: 12px; }
+  .ai-input input { min-width: 0; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .footer a { display: inline-block; padding-top: 6px; padding-bottom: 6px; }
+}
